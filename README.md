@@ -1,0 +1,33 @@
+# PDFMerge for Mac
+
+[简体中文](README.zh-CN.md)
+
+Merge the PDFs in a folder from Finder. Everything runs locally using Apple's PDFKit, with no third-party runtime dependencies.
+
+## Install
+
+1. Download `PDFMerge-for-Mac-v1.0.0.zip` from Releases and extract it.
+2. Double-click `install.command`. If macOS blocks the downloaded script, review it and run `/bin/bash ` in Terminal with the extracted script dragged into the window after the trailing space. No administrator privileges are required.
+3. In Finder, right-click a **folder** and choose **Quick Actions → Merge PDFs with PDFMerge**. On some systems the item is under **Services**, or must first be enabled in Finder's Quick Actions customization or Keyboard Shortcuts → Services.
+
+Requires macOS 13 or later on Intel or Apple silicon. The ZIP includes an ad-hoc-signed binary and is not notarized. From source, installation requires Xcode Command Line Tools.
+
+## Usage
+
+The action merges at least two top-level PDFs. For example, `账单1.pdf`, `账单2.pdf` and `账单10.PDF` are appended in that order. Hidden files and symbolic links are ignored. The result is `PDFMerge-Combined.pdf` in the same folder. Originals are unchanged. Move or rename an existing output before merging again, and keep it outside the input folder if you don't want a renamed PDF included.
+
+Unreadable, encrypted, or zero-page PDFs stop the merge for that folder without leaving a result. The Finder action reports success via macOS notifications and failure via an alert. Notifications can be suppressed by system settings. Merging copies pages into a new document, not document-level bookmarks or digital signatures. Interactive forms are not guaranteed to retain their behavior. The destination filesystem must support hard links for atomic no-overwrite publishing.
+
+## Uninstall and develop
+
+Double-click `uninstall.command` to remove only the workflow. Existing PDFs stay in place.
+
+```sh
+./scripts/build.sh
+./tests/test.sh
+./scripts/package.sh
+```
+
+MIT licensed.
+
+[Illustrated installation and usage](docs/INSTALL.md)
