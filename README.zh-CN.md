@@ -4,9 +4,13 @@
 
 **在 Finder 右键一个文件夹，按文件名顺序合并里面的 PDF。** 把每月账单放进同一个文件夹，就能一次合并，不用逐份选中。自然排序会把 `账单2.pdf` 排在 `账单10.pdf` 前面。合并使用 macOS 自带的 PDFKit，全程在本机完成。
 
+[![下载最新版](https://img.shields.io/badge/下载最新版-macOS-blue?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/xavierwillberich/mac-pdf-merge/releases/latest)
+
+[下载页面（ZIP 安装包及 SHA256 校验文件）](https://github.com/xavierwillberich/mac-pdf-merge/releases/latest) · macOS 13+ · Intel / Apple silicon
+
 ## 安装
 
-1. 从 Releases 下载并解压 `PDFMerge-for-Mac-v1.0.0.zip`。
+1. 从 [Releases](https://github.com/xavierwillberich/mac-pdf-merge/releases/latest) 下载并解压 `PDFMerge-for-Mac-v1.0.0.zip`。
 2. 双击 `install.command`。如果 macOS 拦住下载的脚本，可以先检查内容，再在终端输入 `/bin/bash `（末尾留一个空格），把解压后的脚本拖入终端并回车。无需管理员权限。
 3. 在 Finder 右键点击**文件夹**，选择「快速操作 → Merge PDFs with PDFMerge」。某些版本会把它放在「服务」菜单下，也可能需要先在 Finder 的快速操作自定义菜单或「键盘快捷键 → 服务」里启用。
 
