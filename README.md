@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Merge the PDFs in a folder from Finder. Everything runs locally using Apple's PDFKit, with no third-party runtime dependencies.
+**Right-click a folder in Finder to merge its PDFs in filename order.** Drop your monthly bills into one folder, then merge the whole batch without selecting each file. Natural sorting keeps `Bill 2.pdf` before `Bill 10.pdf`. Everything runs locally with Apple's PDFKit.
 
 ## Install
 
