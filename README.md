@@ -4,9 +4,13 @@
 
 **Right-click a folder in Finder to merge its PDFs in filename order.** Drop your monthly bills into one folder, then merge the whole batch without selecting each file. Natural sorting keeps `Bill 2.pdf` before `Bill 10.pdf`. Everything runs locally with Apple's PDFKit.
 
+[![Download latest release](https://img.shields.io/badge/Download%20latest-macOS-blue?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/xavierwillberich/mac-pdf-merge/releases/latest)
+
+[Download page (ZIP installer and SHA256 checksum)](https://github.com/xavierwillberich/mac-pdf-merge/releases/latest) · macOS 13+ · Intel / Apple silicon
+
 ## Install
 
-1. Download `PDFMerge-for-Mac-v1.0.0.zip` from Releases and extract it.
+1. Download `PDFMerge-for-Mac-v1.0.0.zip` from [Releases](https://github.com/xavierwillberich/mac-pdf-merge/releases/latest) and extract it.
 2. Double-click `install.command`. If macOS blocks the downloaded script, review it and run `/bin/bash ` in Terminal with the extracted script dragged into the window after the trailing space. No administrator privileges are required.
 3. In Finder, right-click a **folder** and choose **Quick Actions → Merge PDFs with PDFMerge**. On some systems the item is under **Services**, or must first be enabled in Finder's Quick Actions customization or Keyboard Shortcuts → Services.
 
