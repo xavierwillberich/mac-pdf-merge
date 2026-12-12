@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleIdentifier</key>
 	<string>org.pdfmerge.mac.finder</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
 	<key>CFBundleName</key>
 	<string>PDFMerge for Mac</string>
 	<key>CFBundleVersion</key>
@@ -18,7 +20,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>合并文件夹中的 PDF</string>
+				<string>Merge PDFs in Folder</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>runWorkflowAsService</string>

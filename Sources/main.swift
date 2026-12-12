@@ -3,6 +3,11 @@ import PDFKit
 import Darwin
 
 let legacyOutputName = "PDFMerge-Combined.pdf"
+let useChinese = Bundle.preferredLocalizations(from: ["en", "zh-Hans"]).first == "zh-Hans"
+
+func localized(_ english: String, _ chinese: String) -> String {
+    useChinese ? chinese : english
+}
 struct Failure: LocalizedError {
     let errorDescription: String?
     init(_ message: String) { errorDescription = message }
@@ -12,8 +17,11 @@ let fm = FileManager.default
 func merge(_ path: String) throws -> (outputName: String, pages: Int) {
     let folder = URL(fileURLWithPath: path, isDirectory: true).standardizedFileURL
     let folderName = folder.lastPathComponent
-    let outputName = "\(folderName == "/" ? "PDF" : folderName)-合并.pdf"
-    let excludedNames = Set([outputName.lowercased(), legacyOutputName.lowercased()])
+    let baseName = folderName == "/" ? "PDF" : folderName
+    let englishOutput = "\(baseName)-Merged.pdf"
+    let chineseOutput = "\(baseName)-合并.pdf"
+    let outputName = localized(englishOutput, chineseOutput)
+    let excludedNames = Set([englishOutput, chineseOutput, legacyOutputName].map { $0.lowercased() })
     let output = folder.appendingPathComponent(outputName)
     let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey]
     let inputs = try fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: Array(keys), options: .skipsHiddenFiles)
@@ -28,19 +36,19 @@ func merge(_ path: String) throws -> (outputName: String, pages: Int) {
             return order == .orderedSame ? a.utf8.lexicographicallyPrecedes(b.utf8) : order == .orderedAscending
         }
     guard !fm.fileExists(atPath: output.path) else {
-        throw Failure("Output already exists. Move or rename it before merging again. 合并结果已存在，请先移走或重命名。")
+        throw Failure(localized("Output already exists. Move or rename it before merging again.", "合并结果已存在，请先移走或重命名。"))
     }
-    guard inputs.count >= 2 else { throw Failure("Select a folder containing at least two PDFs. 文件夹至少需要两份 PDF。") }
+    guard inputs.count >= 2 else { throw Failure(localized("Select a folder containing at least two PDFs.", "文件夹至少需要两份 PDF。")) }
     let result = PDFDocument()
     var documents: [PDFDocument] = []
     for url in inputs {
         guard let doc = PDFDocument(url: url), !doc.isEncrypted, doc.pageCount > 0 else {
-            throw Failure("Unreadable, empty, or encrypted PDF / 无法读取、空白或加密的 PDF: \(url.lastPathComponent)")
+            throw Failure(localized("Unreadable, empty, or encrypted PDF", "无法读取、空白或加密的 PDF") + ": \(url.lastPathComponent)")
         }
         documents.append(doc)
         for index in 0..<doc.pageCount {
             guard let page = doc.page(at: index), let copied = page.copy() as? PDFPage else {
-                throw Failure("Unable to copy page / 无法复制页面: \(url.lastPathComponent) #\(index + 1)")
+                throw Failure(localized("Unable to copy page", "无法复制页面") + ": \(url.lastPathComponent) #\(index + 1)")
             }
             result.insert(copied, at: result.pageCount)
         }
@@ -52,7 +60,7 @@ func merge(_ path: String) throws -> (outputName: String, pages: Int) {
     let temp = tempDir.appendingPathComponent("output.pdf")
     let written = withExtendedLifetime(documents) { result.write(to: temp) }
     guard written, PDFDocument(url: temp)?.pageCount == pageCount else {
-        throw Failure("Could not write and verify the merged PDF. 无法写入并验证合并结果。")
+        throw Failure(localized("Could not write and verify the merged PDF.", "无法写入并验证合并结果。"))
     }
     // A hard link publishes the complete file atomically and never overwrites an existing destination.
     let status = temp.withUnsafeFileSystemRepresentation { source in
@@ -60,8 +68,8 @@ func merge(_ path: String) throws -> (outputName: String, pages: Int) {
     }
     if status != 0 {
         let code = errno
-        if code == EEXIST { throw Failure("Output already exists. 合并结果已存在。") }
-        throw Failure("Cannot publish output / 无法保存合并结果: \(String(cString: strerror(code)))")
+        if code == EEXIST { throw Failure(localized("Output already exists.", "合并结果已存在。")) }
+        throw Failure(localized("Cannot save the merged PDF", "无法保存合并结果") + ": \(String(cString: strerror(code)))")
     }
     return (outputName, pageCount)
 }
@@ -90,7 +98,7 @@ for path in args {
     do {
         let result = try merge(path)
         outputs.append(result.outputName)
-        print("\(result.outputName) (\(result.pages) pages)")
+        print(localized("\(result.outputName) (\(result.pages) pages)", "\(result.outputName)（\(result.pages) 页）"))
     } catch {
         failed = true
         let message = "\(URL(fileURLWithPath: path).lastPathComponent): \(error.localizedDescription)"
@@ -100,9 +108,9 @@ for path in args {
 }
 if finder {
     if outputs.count == 1 {
-        notice("已保存 \(outputs[0])")
+        notice(localized("Saved \(outputs[0]).", "已保存 \(outputs[0])。"))
     } else if !outputs.isEmpty {
-        notice("已在 \(outputs.count) 个文件夹中分别保存合并结果。")
+        notice(localized("Saved merged PDFs in \(outputs.count) folders.", "已在 \(outputs.count) 个文件夹中分别保存合并结果。"))
     }
     if failed { notice(errors.joined(separator: "\n"), error: true) }
 }

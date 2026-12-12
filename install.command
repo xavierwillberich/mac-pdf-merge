@@ -18,6 +18,7 @@ trap 'rm -rf -- "$stage"' EXIT
 bundle="$stage/PDFMerge for Mac.workflow"
 mkdir -p "$bundle/Contents/Resources"
 cp workflow/Info.plist workflow/document.wflow "$bundle/Contents/"
+cp -R workflow/Resources/. "$bundle/Contents/Resources/"
 install -m 755 "$source_binary" "$bundle/Contents/Resources/pdfmerge"
 mv -n "$bundle" "$target"
 [[ ! -e "$bundle" ]]
