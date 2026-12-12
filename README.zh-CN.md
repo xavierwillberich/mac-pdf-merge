@@ -8,12 +8,10 @@
 
 [下载页面（ZIP 安装包及 SHA256 校验文件）](https://github.com/xavierwillberich/mac-pdf-merge/releases/latest) · macOS 13+ · Intel / Apple silicon
 
-v1.0.0 下载包使用旧菜单名和旧输出名。
-
 ## 安装
 
-1. 克隆或下载本仓库。若已安装旧版，先运行 `uninstall.command`。
-2. 在终端进入仓库目录，运行 `./install.command`。源码安装需要 Xcode 命令行工具，无需管理员权限。
+1. 从最新版发布页下载并解压 `PDFMerge-for-Mac-v1.1.0.zip`。若已安装旧版，先运行 `uninstall.command`。
+2. 在终端进入解压后的目录，运行 `./install.command`，无需管理员权限。
 3. 在 Finder 右键点击**文件夹**，选择「快速操作 → 合并文件夹中的 PDF」。某些版本会把它放在「服务」菜单下，也可能需要先在 Finder 的快速操作自定义菜单或「键盘快捷键 → 服务」里启用。
 
 支持 macOS 13 或更新版本的 Intel 与 Apple 芯片 Mac。ZIP 内的二进制仅有临时签名，未经 Apple 公证。从源码安装需要 Xcode 命令行工具。

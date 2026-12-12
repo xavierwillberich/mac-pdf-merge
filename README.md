@@ -8,12 +8,10 @@
 
 [Download page (ZIP installer and SHA256 checksum)](https://github.com/xavierwillberich/mac-pdf-merge/releases/latest) · macOS 13+ · Intel / Apple silicon
 
-The v1.0.0 download uses the earlier menu label and output name.
-
 ## Install
 
-1. Clone or download this repository. If upgrading, run `uninstall.command` first.
-2. In the repository folder, run `./install.command` in Terminal. Source installation requires the Xcode Command Line Tools and runs without administrator privileges.
+1. Download and extract `PDFMerge-for-Mac-v1.1.0.zip` from the latest release. If upgrading, run `uninstall.command` first.
+2. In the extracted folder, run `./install.command` in Terminal. No administrator privileges are needed.
 3. In Finder, right-click a **folder** and choose **Quick Actions → Merge PDFs in Folder**. On some systems the item is under **Services**, or must first be enabled in Finder's Quick Actions customization or Keyboard Shortcuts → Services.
 
 Requires macOS 13 or later on Intel or Apple silicon. The ZIP includes an ad-hoc-signed binary and is not notarized. From source, installation requires Xcode Command Line Tools.

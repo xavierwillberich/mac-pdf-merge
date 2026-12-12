@@ -10,7 +10,8 @@ mkdir -p "$stage/$name/bin"
 cp -R workflow docs "$stage/$name/"
 cp install.command uninstall.command README.md README.zh-CN.md CHANGELOG.md LICENSE "$stage/$name/"
 cp .build/pdfmerge "$stage/$name/bin/"
-archive="$PWD/dist/PDFMerge-for-Mac-v1.0.0.zip"
-rm -f "$archive"
+version=$(plutil -extract CFBundleVersion raw workflow/Info.plist)
+archive="$name-v$version.zip"
 (cd "$stage" && COPYFILE_DISABLE=1 /usr/bin/zip -qrX "$archive" "$name")
-(cd dist && shasum -a 256 PDFMerge-for-Mac-v1.0.0.zip > PDFMerge-for-Mac-v1.0.0.zip.sha256)
+(cd "$stage" && shasum -a 256 "$archive" > "$archive.sha256")
+mv -f "$stage/$archive" "$stage/$archive.sha256" dist/

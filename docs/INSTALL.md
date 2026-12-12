@@ -1,7 +1,7 @@
 # Installation / 安装教程
 
-1. Check out the current source / 检出当前源码。
-2. Run `install.command` from the checkout / 运行源码目录中的 `install.command`。
+1. Extract the release ZIP / 解压 Release ZIP。
+2. Run `install.command` from the extracted folder / 运行解压目录中的 `install.command`。
 3. Right-click a folder of PDFs in Finder / 在 Finder 右键点击包含 PDF 的文件夹。
 4. Choose **Quick Actions → Merge PDFs in Folder** (or **Services**) / 选择「快速操作 → 合并文件夹中的 PDF」，也可检查「服务」子菜单。
 5. Find `<folder name>-Merged.pdf` inside the chosen folder / 在原目录中查看「文件夹名-合并.pdf」。
@@ -9,7 +9,7 @@
 To check a downloaded ZIP before running it / 运行前可核验 ZIP：
 
 ```sh
-shasum -a 256 -c PDFMerge-for-Mac-v1.0.0.zip.sha256
+shasum -a 256 -c PDFMerge-for-Mac-v1.1.0.zip.sha256
 ```
 
 Run `uninstall.command` to remove the workflow without touching any PDF files.
