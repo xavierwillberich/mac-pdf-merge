@@ -2,20 +2,23 @@ import Foundation
 import PDFKit
 import Darwin
 
-let outputName = "PDFMerge-Combined.pdf"
+let legacyOutputName = "PDFMerge-Combined.pdf"
 struct Failure: LocalizedError {
     let errorDescription: String?
     init(_ message: String) { errorDescription = message }
 }
 let fm = FileManager.default
 
-func merge(_ path: String) throws -> Int {
-    let folder = URL(fileURLWithPath: path, isDirectory: true)
+func merge(_ path: String) throws -> (outputName: String, pages: Int) {
+    let folder = URL(fileURLWithPath: path, isDirectory: true).standardizedFileURL
+    let folderName = folder.lastPathComponent
+    let outputName = "\(folderName == "/" ? "PDF" : folderName)-合并.pdf"
+    let excludedNames = Set([outputName.lowercased(), legacyOutputName.lowercased()])
     let output = folder.appendingPathComponent(outputName)
     let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey]
     let inputs = try fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: Array(keys), options: .skipsHiddenFiles)
         .filter { url in
-            guard url.pathExtension.lowercased() == "pdf", url.lastPathComponent.lowercased() != outputName.lowercased() else { return false }
+            guard url.pathExtension.lowercased() == "pdf", !excludedNames.contains(url.lastPathComponent.lowercased()) else { return false }
             let values = try url.resourceValues(forKeys: keys)
             return values.isRegularFile == true && values.isSymbolicLink != true
         }
@@ -60,7 +63,7 @@ func merge(_ path: String) throws -> Int {
         if code == EEXIST { throw Failure("Output already exists. 合并结果已存在。") }
         throw Failure("Cannot publish output / 无法保存合并结果: \(String(cString: strerror(code)))")
     }
-    return pageCount
+    return (outputName, pageCount)
 }
 
 func notice(_ message: String, error: Bool = false) {
@@ -81,13 +84,13 @@ guard !args.isEmpty else {
     exit(64)
 }
 var failed = false
-var completed = 0
+var outputs: [String] = []
 var errors: [String] = []
 for path in args {
     do {
-        let pages = try merge(path)
-        completed += 1
-        print("\(outputName) (\(pages) pages)")
+        let result = try merge(path)
+        outputs.append(result.outputName)
+        print("\(result.outputName) (\(result.pages) pages)")
     } catch {
         failed = true
         let message = "\(URL(fileURLWithPath: path).lastPathComponent): \(error.localizedDescription)"
@@ -96,7 +99,11 @@ for path in args {
     }
 }
 if finder {
-    if completed > 0 { notice("Saved \(outputName) in \(completed) folder(s).") }
+    if outputs.count == 1 {
+        notice("已保存 \(outputs[0])")
+    } else if !outputs.isEmpty {
+        notice("已在 \(outputs.count) 个文件夹中分别保存合并结果。")
+    }
     if failed { notice(errors.joined(separator: "\n"), error: true) }
 }
 exit(failed ? 1 : 0)

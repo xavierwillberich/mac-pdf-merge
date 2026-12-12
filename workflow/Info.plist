@@ -18,7 +18,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>Merge PDFs with PDFMerge</string>
+				<string>合并文件夹中的 PDF</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>runWorkflowAsService</string>

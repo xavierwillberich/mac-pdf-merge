@@ -1,10 +1,10 @@
 # Installation / 安装教程
 
-1. Extract the release ZIP / 解压 Release ZIP。
-2. Run `install.command` from the extracted folder / 运行解压目录中的 `install.command`。
+1. Check out the current source / 检出当前源码。
+2. Run `install.command` from the checkout / 运行源码目录中的 `install.command`。
 3. Right-click a folder of PDFs in Finder / 在 Finder 右键点击包含 PDF 的文件夹。
-4. Choose **Quick Actions → Merge PDFs with PDFMerge** (or **Services**) / 选择「快速操作 → Merge PDFs with PDFMerge」，也可检查「服务」子菜单。
-5. Find `PDFMerge-Combined.pdf` inside the chosen folder / 在原目录中查看 `PDFMerge-Combined.pdf`。
+4. Choose **Quick Actions → 合并文件夹中的 PDF** (or **Services**) / 选择「快速操作 → 合并文件夹中的 PDF」，也可检查「服务」子菜单。
+5. Find `<folder name>-合并.pdf` inside the chosen folder / 在原目录中查看「文件夹名-合并.pdf」。
 
 To check a downloaded ZIP before running it / 运行前可核验 ZIP：
 

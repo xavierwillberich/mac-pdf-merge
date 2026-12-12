@@ -18,7 +18,7 @@ if args[1] == "create" {
         out.closePDF()
     }
 } else {
-    let doc = PDFDocument(url: dir.appendingPathComponent("PDFMerge-Combined.pdf"))!
+    let doc = PDFDocument(url: dir.appendingPathComponent(args[3]))!
     let widths = (0..<doc.pageCount).map { Int(doc.page(at: $0)!.bounds(for: .mediaBox).width) }
     precondition(widths == [102, 102, 102, 101, 101, 100], "Page count or natural sort failed: \(widths)")
 }
