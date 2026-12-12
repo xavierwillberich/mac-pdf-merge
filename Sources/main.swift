@@ -3,7 +3,10 @@ import PDFKit
 import Darwin
 
 let legacyOutputName = "PDFMerge-Combined.pdf"
-let useChinese = Bundle.preferredLocalizations(from: ["en", "zh-Hans"]).first == "zh-Hans"
+let preferredLanguages = UserDefaults.standard.stringArray(forKey: "AppleLanguages") ?? Locale.preferredLanguages
+let useChinese = Bundle.preferredLocalizations(
+    from: ["en", "zh-Hans"], forPreferences: preferredLanguages
+).first == "zh-Hans"
 
 func localized(_ english: String, _ chinese: String) -> String {
     useChinese ? chinese : english

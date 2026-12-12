@@ -51,6 +51,12 @@ plutil -lint "$installed/Info.plist" "$installed/document.wflow"
 menu_strings="$installed/Resources/zh-Hans.lproj/ServicesMenu.strings"
 plutil -lint "$menu_strings"
 [[ "$(plutil -extract 'Merge PDFs in Folder' raw "$menu_strings")" == "合并文件夹中的 PDF" ]]
+mkdir "$tmp/installed"
+fixture create "$tmp/installed"
+"$installed/Resources/pdfmerge" "$tmp/installed"
+installed_output=$(output_name "$tmp/installed")
+[[ "${installed_output#installed}" == "${race_output#race}" ]]
+fixture verify "$tmp/installed" "$installed_output"
 if HOME="$tmp/home" ./install.command; then exit 1; fi
 HOME="$tmp/home" ./uninstall.command
 [[ ! -e "$installed" && -f "$tmp/race/$race_output" ]]
